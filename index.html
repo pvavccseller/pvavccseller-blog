@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PvaVccSeller Blog</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/Blog/"><span class="brand-mark">PVA</span><span>PvaVccSeller <small>Blog</small></span></a>
+  <nav><a href="/Blog/#posts">All Posts</a><a href="/Blog/#about">About</a><a href="/Blog/#contact">Contact</a><a href="#admin">Admin</a></nav>
+  <div class="auth"><button class="ghost" id="signIn">Sign In</button><button class="gold" id="signUp">Sign Up</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div><p class="eyebrow">WELCOME TO PVAVCCSELLER BLOG</p><h1>Ideas, guides &amp; updates<br><em>for your digital journey.</em></h1>
+    <p class="hero-copy">Explore helpful articles about business, finance, services and more.</p>
+    <a class="gold link-button" href="/Blog/#posts">Explore Posts</a></div>
+    <div class="hero-art"><div class="art-card"><span>PV</span><b>Learn · Build · Grow</b><small>Helpful information in one place</small></div></div>
+  </section>
+  <section class="posts-section" id="posts">
+    <div class="section-heading"><div><p class="eyebrow">THE BLOG</p><h2>Latest Articles</h2></div><input id="search" type="search" placeholder="Search articles..."></div>
+    <div class="category-row" id="categories">
+      <button class="category active" data-category="All">All</button>
+      <button class="category" data-category="Guides">Guides</button>
+      <button class="category" data-category="Business">Business</button>
+      <button class="category" data-category="Finance">Finance</button>
+      <button class="category" data-category="Service">Service</button>
+      <button class="category" data-category="Updates">Updates</button>
+    </div>
+    <div class="post-grid" id="postGrid"></div>
+    <p class="empty hidden" id="empty">No articles found. Try another search or category.</p>
+    <div class="pagination" id="pagination"></div>
+  </section>
+  <section class="info-section" id="about"><p class="eyebrow">WHO WE ARE</p><h2>About PvaVccSeller Blog</h2><p>A place to explore practical guides, business information, finance topics and service updates. Articles are shared for general information and learning.</p></section>
+  <section class="contact-section" id="contact"><div><p class="eyebrow">GET IN TOUCH</p><h2>Contact Us</h2><p>Have a question? Reach out through our social channels.</p></div>
+    <div class="contact-links"><a class="social whatsapp" href="https://wa.me/19033315320" target="_blank" rel="noopener"><span class="social-icon">W</span><span>WhatsApp: +1 (903) 331-5320</span></a><a class="social telegram" href="https://t.me/pvavccseller" target="_blank" rel="noopener"><span class="social-icon">➤</span><span>Telegram: @pvavccseller</span></a></div>
+  </section>
+
+  <section class="admin-section hidden" id="admin">
+    <div class="section-heading"><div><p class="eyebrow">BLOG MANAGEMENT</p><h2>Admin Dashboard</h2></div></div>
+    <p class="admin-note">Sign in with your authorised admin account to publish posts. Published posts are stored online.</p>
+    <form id="postForm" class="admin-form">
+      <label>Post title<input id="postTitle" required maxlength="100" placeholder="Enter post title"></label>
+      <label>Category<select id="postCategory"><option>Guides</option><option>Business</option><option>Finance</option><option>Service</option><option>Updates</option></select></label>
+      <label>Short description<textarea id="postDesc" required maxlength="240" placeholder="Write a short description"></textarea></label>
+      <label class="editor-label">Article content
+        <div class="editor-toolbar" role="toolbar" aria-label="Article formatting">
+          <button type="button" data-command="bold"><b>B</b></button>
+          <button type="button" data-command="italic"><i>I</i></button>
+          <button type="button" data-command="underline"><u>U</u></button>
+          <button type="button" data-command="insertUnorderedList">• List</button>
+          <button type="button" data-command="insertOrderedList">1. List</button>
+          <button type="button" id="insertLink">Insert link</button>
+          <button type="button" id="addInlineImage">📷 Add image</button>
+          <input type="file" id="inlineImageUpload" accept="image/*" hidden>
+          <button type="button" id="removeFormat">Clear format</button>
+        </div>
+        <div id="postContentEditor" class="rich-editor" contenteditable="true" data-placeholder="Write your article here. Select text and use the toolbar to format it."></div>
+        <textarea id="postContent" class="editor-source" aria-hidden="true" tabindex="-1"></textarea>
+      </label>
+      <label>Post photo (optional)<input id="postImage" type="file" accept="image/*"></label>
+      <button class="gold" type="submit" id="publishPost">Save Post</button>
+    </form>
+    <p id="adminMessage" class="admin-message"></p>
+  </section>
+</main>
+<section class="article-view hidden" id="articleView">
+  <button class="back-button" id="backToPosts">← Back to all posts</button>
+  <header class="article-hero">
+    <div class="article-meta-top"><span id="articleCategory"></span><span id="articleDate"></span><span id="articleReadTime"></span></div>
+    <h1 id="articleTitle"></h1>
+    <p id="articleDescription" class="article-description"></p>
+    <img id="articleImage" class="article-feature-image hidden" alt="">
+  </header>
+  <div class="article-layout">
+    <article class="article-paper"><div id="articleContent" class="article-content"></div>
+      <div class="article-share"><b>Share this article</b><a id="shareWhatsApp" target="_blank" rel="noopener">WhatsApp</a><a id="shareTelegram" target="_blank" rel="noopener">Telegram</a><button id="copyArticleLink" type="button">Copy link</button></div>
+      <div class="article-contact"><h3>Need more information?</h3><p>Contact PvaVccSeller through our official channels.</p><a href="https://wa.me/19033315320" target="_blank" rel="noopener">WhatsApp: +1 (903) 331-5320</a><a href="https://t.me/pvavccseller" target="_blank" rel="noopener">Telegram: @pvavccseller</a></div>
+      <nav class="article-prev-next" id="articlePrevNext"></nav>
+    </article>
+    <aside class="article-sidebar"><div class="sidebar-contact"><b>Stay Connected</b><a href="https://t.me/pvavccseller" target="_blank" rel="noopener">Join Telegram</a><a href="https://wa.me/19033315320" target="_blank" rel="noopener">WhatsApp Contact</a></div></aside>
+  </div>
+  <section class="related-section"><h2>Related Articles</h2><div class="related-grid" id="relatedPosts"></div></section>
+</section>
+<footer>© <span id="year"></span> PvaVccSeller Blog. All rights reserved.</footer>
+<div class="modal hidden" id="authModal"><div class="modal-card"><button class="close" id="closeModal" type="button">×</button><p class="eyebrow">WELCOME</p><h2 id="modalTitle">Sign In</h2><form id="authForm"><label>Email<input id="authEmail" type="email" autocomplete="email" required></label><label>Password<input id="authPassword" type="password" minlength="6" autocomplete="current-password" required></label><button class="gold" id="authSubmit" type="submit">Sign In</button></form><p id="authMessage" class="admin-message"></p></div></div>
+<script type="module" src="/script.js"></script>
+</body>
+</html>
